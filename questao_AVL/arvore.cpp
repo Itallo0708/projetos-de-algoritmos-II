@@ -34,3 +34,29 @@ int getFatorBalanceamento(No *no){
     return getAltura(no->esquerda) - getAltura(no->direita);
 }
 
+No * rotacaoDireita(No * y){
+    No *x = y -> esquerda;
+    No *T2 = x -> direita;
+
+    x -> direita = y;
+    y -> esquerda = T2;
+
+    y -> altura = maior(getAltura(y -> esquerda), getAltura(y -> direita)) + 1;
+    x -> altura = maior(getAltura(x -> esquerda), getAltura(x -> direita)) + 1;
+
+    return x;
+}
+
+No* rotacaoEsquerda(No *x) {
+    No *y = x -> direita;
+    No * T2 = y -> esquerda;
+
+    y -> esquerda = x;
+    x -> direita = T2;
+
+    x -> altura = maior(getAltura(x -> esquerda), getAltura(x -> direita)) + 1;
+    y -> altura = maior(getAltura(y -> esquerda), getAltura(y -> direita)) + 1;
+
+    return y;
+}
+
