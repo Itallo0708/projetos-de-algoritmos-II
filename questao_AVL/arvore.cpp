@@ -198,3 +198,62 @@ No* pesquisar(No **raiz, int valor){
     }
     return pesquisar (&(atual -> direita), valor);
 }
+
+void mostrarArvore(No **raiz){
+    if (raiz == NULL || *raiz == NULL){
+        cout << "Arvore vazia" << endl;
+        return;
+    }
+
+    stack<No*> pilhaGlobal;
+    pilhaGlobal.push(*raiz);
+
+    int nVazios = 32;
+    bool linhaVazia = false;
+
+    cout << endl;
+    cout << "---------------------------------------------------"<< endl;
+
+    while (linhaVazia == false)
+    {
+        stack<No*> pilhaLocal;
+        linhaVazia = true;
+
+        for(int j = 0; j < nVazios; j++){
+            cout <<' ';
+        }
+        while(pilhaGlobal.empty() == false){
+            No* temp = pilhaGlobal.top();
+            pilhaGlobal.pop();
+
+            if (temp != NULL){
+                cout << temp -> valor;
+                pilhaLocal.push(temp -> esquerda);
+                pilhaLocal.push(temp -> direita);
+
+                if (temp -> esquerda != NULL || temp -> direita != NULL){
+                    linhaVazia = false;
+                }
+            }
+            else {
+                 cout << "--";
+                pilhaLocal.push(NULL);
+                pilhaLocal.push(NULL);
+                }
+            for ( int j = 0; j < nVazios * 2 -2; j++){
+                cout << ' ';
+            }
+            }
+            cout << endl;
+
+            nVazios = nVazios / 2;
+
+            while (pilhaLocal.empty() == false)
+            {
+                pilhaGlobal.push(pilhaLocal.top());
+                pilhaLocal.pop();
+            }
+            
+        }
+    cout << "---------------------------------------------------" << endl;
+    }
