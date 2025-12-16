@@ -60,3 +60,51 @@ No* rotacaoEsquerda(No *x) {
     return y;
 }
 
+No* insercao(No* no, int valor, bool &sucesso){
+    if (no == NULL){
+        sucesso = true;
+        return criaNo(valor);
+    }
+
+    if (valor < no -> valor){
+        no -> esquerda = insercao(no -> esquerda, valor, sucesso);
+    }
+    else if (valor > no -> valor){
+        no -> direita = insercao(no -> direita, valor, sucesso); 
+    }
+    else{
+        sucesso = false;
+        return no;
+    }
+
+    no -> altura = 1 + maior(getAltura(no -> esquerda), getAltura(no -> direita));
+
+    // balancear
+
+    int balanceamento = getFatorBalanceamento(no);
+
+    if (balanceamento > 1 && valor < no -> esquerda -> valor){
+        return rotacaoDireita(no);
+    }
+
+    if (balanceamento < -1 && valor > no-> direita->valor){
+        return rotacaoEsquerda(no);
+    }
+
+    if (balanceamento > 1 && valor > no -> esquerda -> valor){
+        no -> esquerda = rotacaoEsquerda(no -> esquerda);
+        return rotacaoDireita(no);
+    }
+    if (balanceamento < -1 && valor < no ->direita -> valor){
+        no -> direita = rotacaoDireita(no -> direita);
+        return rotacaoEsquerda(no);
+    }
+
+    return no;
+}
+
+bool inserir (No **raiz, int valor){
+    bool sucesso = false;
+    *raiz = insercao(*raiz, valor, sucesso);
+    return sucesso;
+}
