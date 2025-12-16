@@ -28,7 +28,7 @@ int getAltura(No *no){
 }
 
 int getFatorBalanceamento(No *no){
-    if(no = NULL){
+    if(no == NULL){
         return 0;
     }
     return getAltura(no->esquerda) - getAltura(no->direita);
@@ -183,4 +183,18 @@ bool remover(No **raiz, int valor){
     bool sucesso = false;
     *raiz = remocao(*raiz, valor, sucesso);
     return sucesso;
+}
+
+No* pesquisar(No **raiz, int valor){
+    if (raiz == NULL || *raiz == NULL){
+        return NULL;
+    }
+    No* atual = *raiz;
+    if (atual -> valor == valor){
+        return atual;
+    }
+    if (valor < atual -> valor){
+        return pesquisar(&(atual -> esquerda), valor);
+    }
+    return pesquisar (&(atual -> direita), valor);
 }
