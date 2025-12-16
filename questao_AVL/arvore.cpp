@@ -108,3 +108,79 @@ bool inserir (No **raiz, int valor){
     *raiz = insercao(*raiz, valor, sucesso);
     return sucesso;
 }
+
+// remoção
+No *menorvalor(No *no){
+    No *atual = no;
+    while (atual -> esquerda != NULL)
+    {
+        atual = atual ->esquerda;
+    }
+    return atual;
+}
+
+No* remocao(No* raiz, int valor, bool &sucesso){
+    if (raiz == NULL){
+        sucesso = false;
+        return raiz;
+    }
+
+    if (valor < raiz -> valor){
+        raiz -> esquerda = remocao(raiz -> esquerda, valor , sucesso);
+    }
+    else if (valor > raiz -> valor){
+        raiz -> direita = remocao(raiz -> direita, valor, sucesso);
+    }
+    else{
+        sucesso = true;
+    
+
+        // 1 ou 0 filhos
+        if ((raiz -> esquerda == NULL) || (raiz -> direita == NULL)){
+            No *temp = raiz -> esquerda ? raiz -> esquerda : raiz -> direita;
+    
+            if (temp == NULL){
+            temp = raiz;
+            raiz = NULL;
+        }
+         else {
+            *raiz = *temp;
+        }
+        delete temp;
+    }
+        else {
+        No *temp = menorvalor(raiz -> direita);
+        raiz -> valor = temp -> valor;
+        raiz -> direita = remocao(raiz -> direita, temp -> valor, sucesso);
+        }
+    }
+    if (raiz == NULL){
+        return raiz;
+    }
+    raiz -> altura = 1 + maior(getAltura(raiz->esquerda), getAltura(raiz->direita));
+
+    int balanceamento = getFatorBalanceamento(raiz);
+
+    // verificando balanceamento
+    if (balanceamento > 1 && getFatorBalanceamento(raiz -> esquerda) >= 0){
+        return rotacaoDireita(raiz);
+    }
+    if (balanceamento > 1 && getFatorBalanceamento(raiz ->esquerda) < 0){
+        raiz -> esquerda = rotacaoEsquerda(raiz -> esquerda);
+        return rotacaoDireita(raiz);
+    }
+    if (balanceamento < -1 && getFatorBalanceamento(raiz -> direita) <= 0){
+        return rotacaoEsquerda(raiz);
+    }
+    if (balanceamento < -1 && getFatorBalanceamento(raiz -> direita) > 0){
+        raiz -> direita = rotacaoDireita(raiz -> direita);
+        return rotacaoEsquerda(raiz);
+    }
+    return raiz;
+}
+
+bool remover(No **raiz, int valor){
+    bool sucesso = false;
+    *raiz = remocao(*raiz, valor, sucesso);
+    return sucesso;
+}
