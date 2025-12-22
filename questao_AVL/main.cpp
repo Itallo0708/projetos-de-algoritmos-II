@@ -1,3 +1,5 @@
+// Itallo Fernando Cavalcante do Nascimento
+// Pedro da Silva Mendes 
 #include <iostream>
 #include <cstdlib>
 #include "arvore.h"
