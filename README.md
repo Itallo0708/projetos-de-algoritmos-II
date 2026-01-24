@@ -1,6 +1,6 @@
 # Árvore AVL em C++
 
-[cite_start]Este projeto é uma implementação de uma **Árvore AVL**, desenvolvida como parte de estudos sobre estruturas de dados balanceadas.
+Este projeto é uma implementação de uma **Árvore AVL**, desenvolvida como parte de estudos sobre estruturas de dados balanceadas.
 
 ## 📋 Funcionalidades
 * **Inserção:** Adiciona valores mantendo o equilíbrio através de rotações.
