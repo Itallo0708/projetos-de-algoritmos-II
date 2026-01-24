@@ -3,10 +3,10 @@
 [cite_start]Este projeto é uma implementação de uma **Árvore AVL**, desenvolvida como parte de estudos sobre estruturas de dados balanceadas.
 
 ## 📋 Funcionalidades
-* [cite_start]**Inserção:** Adiciona valores mantendo o equilíbrio através de rotações.
-* [cite_start]**Remoção:** Exclui nós e rebalanceia a árvore automaticamente.
-* [cite_start]**Busca:** Localiza valores de forma eficiente.
-* [cite_start]**Visualização:** Exibe a estrutura da árvore no terminal.
+* **Inserção:** Adiciona valores mantendo o equilíbrio através de rotações.
+* **Remoção:** Exclui nós e rebalanceia a árvore automaticamente.
+* **Busca:** Localiza valores de forma eficiente.
+* **Visualização:** Exibe a estrutura da árvore no terminal.
 
 ## 🛠️ Como Compilar e Rodar
 Como o projeto possui um `Makefile`, o processo é simples:
